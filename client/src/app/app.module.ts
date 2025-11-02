@@ -9,7 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 import { RegistrationComponent } from './registration/registration.component';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule } from '@angular/common/http';
 import { HttpService } from '../services/http.service';
 import { DashbaordComponent } from './dashbaord/dashbaord.component';
 
@@ -20,6 +20,9 @@ import { ScheduleMaintenanceComponent } from './schedule-maintenance/schedule-ma
 import { RequestequipmentComponent } from './requestequipment/requestequipment.component';
 import { MaintenanceComponent } from './maintenance/maintenance.component';
 import { OrdersComponent } from './orders/orders.component';
+import { AuthInterceptor } from './auth.interceptors';
+import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+
 
 @NgModule({
   declarations: [
@@ -33,7 +36,8 @@ import { OrdersComponent } from './orders/orders.component';
       ScheduleMaintenanceComponent,
       RequestequipmentComponent,
       MaintenanceComponent,
-      OrdersComponent
+      OrdersComponent,
+      ForgotpasswordComponent
   ],
   imports: [
     BrowserModule,
@@ -42,7 +46,15 @@ import { OrdersComponent } from './orders/orders.component';
     ReactiveFormsModule,
     HttpClientModule 
   ],
-  providers: [HttpService,HttpClientModule ],
+  providers: [HttpService,HttpClientModule,
+    
+{
+  provide: HTTP_INTERCEPTORS,
+  useClass: AuthInterceptor,
+  multi: true
+},
+
+   ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

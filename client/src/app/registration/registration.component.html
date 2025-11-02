@@ -1,1 +1,46 @@
-//todo: complete missing code..
+
+<div class="bg-light d-flex justify-content-center align-items-start" style="min-height: 100vh; padding-top: 20px;">
+  <div class="card shadow-sm w-100" style="max-width: 320px;">
+    <div class="card-body p-2">
+      <div class="text-center mb-2">
+        <h2 class="card-title h6 text-success fw-bold mb-1">Medical Equipment & Tracking System</h2>
+        <p class="card-text text-muted small mb-2">Enter your details to register</p>
+      </div>
+      <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+        <div class="mb-2">
+          <label class="form-label text-muted small" for="username">Username *</label>
+          <input type="text" class="form-control form-control-sm" formControlName="username" id="username" placeholder="Username">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label text-muted small" for="email">Email *</label>
+          <input type="email" class="form-control form-control-sm" formControlName="email" id="email" placeholder="name@example.com">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label text-muted small" for="password">Password *</label>
+          <input type="password" class="form-control form-control-sm" formControlName="password" id="password" placeholder="Password">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label text-muted small" for="role">Role *</label>
+          <select class="form-select form-select-sm" formControlName="role" id="role">
+            <option value="">Choose Role</option>
+            <option value="HOSPITAL">Hospital</option>
+            <option value="TECHNICIAN">Technician</option>
+            <option value="SUPPLIER">Supplier</option>
+          </select>
+        </div>
+
+        <div class="d-grid mt-2">
+          <button type="submit" class="btn btn-success btn-sm">Register</button>
+        </div>
+
+        <p class="text-center text-muted mt-2 small">
+          Already have an account?
+          <a routerLink="/login" class="text-success fw-semibold">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
