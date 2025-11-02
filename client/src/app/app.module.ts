@@ -21,6 +21,7 @@ import { RequestequipmentComponent } from './requestequipment/requestequipment.c
 import { MaintenanceComponent } from './maintenance/maintenance.component';
 import { OrdersComponent } from './orders/orders.component';
 import { AuthInterceptor } from './auth.interceptors';
+import { PagenotfoundComponent } from './utilities/pagenotfound/pagenotfound.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 
@@ -37,7 +38,8 @@ import { NgxPaginationModule } from 'ngx-pagination';
       RequestequipmentComponent,
       MaintenanceComponent,
       OrdersComponent,
-      ForgotpasswordComponent
+      ForgotpasswordComponent,
+      PagenotfoundComponent
   ],
   imports: [
     BrowserModule,
